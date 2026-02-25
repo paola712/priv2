@@ -1,0 +1,95 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Fondo base con tu foto */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url("../img/nosotras.jpeg") center/cover no-repeat;
+    filter: blur(8px) brightness(0.4);
+    z-index: -1;
+    transition: filter 0.5s ease;
+}
+
+/* Estados emocionales que cambian el brillo */
+body.triste::before {
+    filter: blur(8px) brightness(0.3);
+}
+
+body.feliz::before {
+    filter: blur(6px) brightness(0.6);
+}
+
+body.enojada::before {
+    filter: blur(8px) brightness(0.25) contrast(1.2);
+}
+
+body.estresada::before {
+    filter: blur(10px) brightness(0.35);
+}
+
+.hero {
+    padding: 60px 20px;
+}
+
+h1 {
+    font-size: 45px;
+}
+
+.subtitulo {
+    margin-bottom: 40px;
+    opacity: 0.9;
+}
+
+.botones-videos {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.botones-videos button {
+    padding: 12px 20px;
+    font-size: 16px;
+    background-color: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.botones-videos button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #a855f7;
+}
+
+.contenedor-video {
+    margin-top: 40px;
+}
+
+#mensajeVideo {
+    margin-bottom: 20px;
+    font-size: 22px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+video {
+    width: 80%;
+    max-width: 600px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.7);
+}
+#videoFrame {
+    display: block;
+    margin: 20px auto;
+}

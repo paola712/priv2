@@ -1,0 +1,253 @@
+/* ===== CONFIGURACIÓN GENERAL ===== */
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #0d0d0d;
+    color: #f1f1f1;
+    text-align: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ===== FONDO DE ESTRELLAS ===== */
+
+/* Capa 1 - estrellas pequeñas en movimiento */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, #a855f7, transparent),
+        radial-gradient(2px 2px at 70% 60%, #a855f7, transparent),
+        radial-gradient(2px 2px at 40% 80%, #a855f7, transparent),
+        radial-gradient(2px 2px at 90% 20%, #a855f7, transparent),
+        radial-gradient(2px 2px at 10% 70%, #a855f7, transparent);
+    background-repeat: repeat;
+    animation: moverEstrellas 20s linear infinite;
+    z-index: -2;
+    opacity: 0.4;
+}
+
+/* Capa 2 - estrellas que parpadean */
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(3px 3px at 30% 50%, #c084fc, transparent),
+        radial-gradient(3px 3px at 80% 40%, #c084fc, transparent),
+        radial-gradient(3px 3px at 60% 20%, #c084fc, transparent);
+    background-repeat: repeat;
+    animation: parpadear 3s ease-in-out infinite alternate;
+    z-index: -1;
+    opacity: 0.6;
+}
+
+/* Animaciones del fondo */
+@keyframes moverEstrellas {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-100px);
+    }
+}
+
+@keyframes parpadear {
+    from {
+        opacity: 0.3;
+    }
+    to {
+        opacity: 0.8;
+    }
+}
+
+/* ===== NAV ===== */
+
+nav {
+    background-color: #111;
+    padding: 20px;
+}
+
+nav a {
+    color: #a855f7;
+    margin: 0 20px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: white;
+}
+
+/* ===== SECCIÓN HERO ===== */
+
+.hero {
+    height: 90vh;
+    display: block;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== TÍTULOS ===== */
+
+h1 {
+    color: #a855f7;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+/* ===== TEXTOS ===== */
+
+.mensaje-grande {
+    font-size: 22px;
+    margin-top: 20px;
+    opacity: 0.9;
+}
+
+.mensaje {
+    font-size: 18px;
+    margin-top: 15px;
+    opacity: 0.7;
+}
+
+.aviso {
+    margin-top: 40px;
+    font-size: 14px;
+    opacity: 0.5;
+}
+
+/* ===== BOTONES ===== */
+
+.btn {
+    display: inline-block;
+    padding: 14px 30px;
+    margin-top: 40px;
+    background: linear-gradient(45deg, #7e22ce, #a855f7);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: 0.4s;
+    font-weight: bold;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #a855f7;
+}
+
+/* ===== ANIMACIÓN DE APARICIÓN ===== */
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: aparecer 2s ease forwards;
+}
+
+@keyframes aparecer {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.meses {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.mes {
+    text-align: center;
+    min-height: 160px; /* fuerza espacio tipo calendario */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.mes img {
+    width: 120px;
+    height: 120px;
+    background-color: #1a1a1a;
+    border-radius: 15px;
+    margin-bottom: 10px;
+}
+
+.mensaje-oculto {
+    margin-top: 50px;
+    padding: 30px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+
+    font-size: 26px;
+    line-height: 1.6;
+    text-align: center;
+
+    background: rgba(168, 85, 247, 0.1);
+    border: 2px solid #a855f7;
+    border-radius: 20px;
+
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+
+    color: #ffffff;
+}
+
+.mensaje-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.botones-admiro {
+    margin-top: 40px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.botones-admiro button {
+    padding: 12px 20px;
+    font-size: 16px;
+    background-color: #a855f7;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.botones-admiro button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #a855f7;
+}
+
+.texto-dinamico {
+    margin-top: 40px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 24px;
+    line-height: 1.8;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+.texto-dinamico.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
